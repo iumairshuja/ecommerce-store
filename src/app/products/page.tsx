@@ -2,8 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
 import connectDB from "@/lib/mongodb";
-import Product from "@/models/Product";
-import { IProduct } from "@/types";
+import ProductModel from "@/models/Product";
+import { Product } from "@/types";
 import ProductsClient from "@/components/ProductsClient";
 import AddToCartButton from "@/components/AddToCartButton";
 
@@ -27,7 +27,7 @@ interface MongoFilter {
   }>;
 }
 
-async function getProducts(filters: { category?: string; search?: string }): Promise<IProduct[]> {
+async function getProducts(filters: { category?: string; search?: string }): Promise<Product[]> {
   try {
     await connectDB();
     
@@ -44,7 +44,7 @@ async function getProducts(filters: { category?: string; search?: string }): Pro
       ];
     }
 
-    const products = await Product.find(filter).sort({ createdAt: -1 });
+    const products = await ProductModel.find(filter).sort({ createdAt: -1 });
 
     return products.map((product) => ({
       _id: product._id.toString(),
@@ -67,7 +67,7 @@ async function getCategories(): Promise<Array<{ name: string; slug: string; coun
   try {
     await connectDB();
     
-    const categories = await Product.aggregate([
+    const categories = await ProductModel.aggregate([
       {
         $group: {
           _id: "$category",
@@ -79,7 +79,7 @@ async function getCategories(): Promise<Array<{ name: string; slug: string; coun
       },
     ]);
 
-    return categories.map((cat) => ({
+    return categories.map((cat: { _id: string; count: number }) => ({
       name: cat._id,
       slug: cat._id.toLowerCase().replace(/\s+/g, "-"),
       count: cat.count,
@@ -91,7 +91,7 @@ async function getCategories(): Promise<Array<{ name: string; slug: string; coun
 }
 
 interface ProductCardProps {
-  product: IProduct;
+  product: Product;
 }
 
 function ProductCard({ product }: ProductCardProps) {

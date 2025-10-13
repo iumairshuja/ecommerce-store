@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Product from "@/models/Product";
-import { ICategory, ApiResponse } from "@/types";
+import { Category, ApiResponse } from "@/types";
 
-export async function GET(): Promise<NextResponse<ApiResponse<ICategory[]>>> {
+export async function GET(): Promise<NextResponse<ApiResponse<Category[]>>> {
   try {
     await connectDB();
 
@@ -40,7 +40,7 @@ export async function GET(): Promise<NextResponse<ApiResponse<ICategory[]>>> {
         success: true,
         data: categories,
       },
-      { 
+      {
         status: 200,
         headers: {
           'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',

@@ -4,7 +4,7 @@ import { authOptions } from '@/lib/auth';
 import connectDB from '@/lib/mongodb';
 import Order from '@/models/Order';
 import Product from '@/models/Product';
-import { IOrder, OrderItem } from '@/types';
+import { Order as OrderType, OrderItem } from '@/types';
 import { EMAIL_REGEX } from '@/consts/constants';
 
 export async function GET() {
@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
       if (!item.productId || !item.name || typeof item.price !== 'number' || typeof item.quantity !== 'number') {
         throw new Error('Invalid item data');
       }
-      
+
       return {
         productId: item.productId,
         name: item.name,
@@ -113,7 +113,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const orderData: Partial<IOrder> = {
+    const orderData: Partial<OrderType> = {
       userId: session?.user?.id,
       customerName: customerName.trim(),
       email: email.trim().toLowerCase(),
@@ -135,20 +135,20 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json(
-      { 
-        success: true, 
+      {
+        success: true,
         data: {
           orderId: order._id,
           status: order.status,
           totalAmount: order.totalAmount,
         },
-        message: 'Order placed successfully' 
+        message: 'Order placed successfully'
       },
       { status: 201 }
     );
   } catch (error) {
     console.error('Order creation error:', error);
-    
+
     if (error instanceof Error && error.message === 'Invalid item data') {
       return NextResponse.json(
         { success: false, error: 'Invalid item data in cart' },

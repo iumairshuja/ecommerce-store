@@ -2,11 +2,11 @@
 
 import { useAppDispatch } from '@/lib/hooks';
 import { addToCart } from '@/lib/features/cart/cartSlice';
-import { IProduct } from '@/types';
+import { Product } from '@/types';
 import { useState } from 'react';
 
 interface AddToCartButtonProps {
-  product: IProduct;
+  product: Product;
   fullWidth?: boolean;
 }
 

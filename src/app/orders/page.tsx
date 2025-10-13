@@ -4,12 +4,12 @@ import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { IOrder } from '@/types';
+import { Order } from '@/types';
 
 const MyOrders = () => {
   const { status } = useSession();
   const router = useRouter();
-  const [orders, setOrders] = useState<IOrder[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 

@@ -24,6 +24,11 @@
 .DS_Store
 *.pem
 
+#plan
+FRONTEND_DOCUMENTATION.md
+BACKEND_DOCUMENTATION.md
+plan.md
+
 # debug
 npm-debug.log*
 yarn-debug.log*

@@ -42,13 +42,6 @@ function validateRegistrationData(data: RegisterCredentials): ValidationError[] 
     });
   }
 
-  if (data.password && !/[0-9]/.test(data.password)) {
-    errors.push({ 
-      field: "password", 
-      message: "Password must contain at least one number" 
-    });
-  }
-
   return errors;
 }
 

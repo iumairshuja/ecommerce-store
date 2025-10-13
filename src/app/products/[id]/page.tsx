@@ -2,8 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
 import connectDB from "@/lib/mongodb";
-import Product from "@/models/Product";
-import { IProduct } from "@/types";
+import ProductModel from "@/models/Product";
+import { Product } from "@/types";
 import AddToCartButton from "@/components/AddToCartButton";
 
 interface PageProps {
@@ -12,10 +12,10 @@ interface PageProps {
   }>;
 }
 
-async function getProduct(id: string): Promise<IProduct | null> {
+async function getProduct(id: string): Promise<Product | null> {
   try {
     await connectDB();
-    const product = await Product.findById(id);
+    const product = await ProductModel.findById(id);
     
     if (!product) return null;
 
@@ -56,9 +56,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export async function generateStaticParams() {
   try {
     await connectDB();
-    const products = await Product.find({}).select('_id');
+    const products = await ProductModel.find({}).select('_id');
     
-    return products.map((product) => ({
+    return products.map((product: { _id: { toString: () => string } }) => ({
       id: product._id.toString(),
     }));
   } catch (error) {

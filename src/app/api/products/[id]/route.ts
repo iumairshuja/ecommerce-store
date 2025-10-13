@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Product from "@/models/Product";
-import { IProduct, ApiResponse } from "@/types";
+import { Product as ProductType, ApiResponse } from "@/types";
 import { Types } from "mongoose";
 
 interface RouteContext {
@@ -17,7 +17,7 @@ function isValidObjectId(id: string): boolean {
 export async function GET(
   request: NextRequest,
   context: RouteContext
-): Promise<NextResponse<ApiResponse<IProduct>>> {
+): Promise<NextResponse<ApiResponse<ProductType>>> {
   try {
     const { id } = await context.params;
 

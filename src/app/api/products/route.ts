@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Product from "@/models/Product";
-import { IProduct, ApiResponse } from "@/types";
+import { Product as ProductType, ApiResponse } from "@/types";
 
 interface ProductQuery {
   category?: string;
@@ -49,7 +49,7 @@ function buildProductFilter(query: ProductQuery): MongoFilter {
   return filter;
 }
 
-export async function GET(request: NextRequest): Promise<NextResponse<ApiResponse<IProduct[]>>> {
+export async function GET(request: NextRequest): Promise<NextResponse<ApiResponse<ProductType[]>>> {
   try {
     await connectDB();
 

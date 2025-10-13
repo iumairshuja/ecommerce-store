@@ -1,6 +1,6 @@
 import { DefaultSession } from "next-auth";
 
-export interface IUser {
+export interface User {
   _id: string;
   name: string;
   email: string;
@@ -10,7 +10,7 @@ export interface IUser {
   updatedAt: Date;
 }
 
-export interface IProduct {
+export interface Product {
   _id: string;
   name: string;
   description: string;
@@ -22,7 +22,7 @@ export interface IProduct {
   updatedAt: Date;
 }
 
-export interface ICategory {
+export interface Category {
   name: string;
   slug: string;
   count: number;
@@ -44,7 +44,7 @@ export interface LoginCredentials {
 export interface AuthResponse {
   success: boolean;
   message: string;
-  user?: Partial<IUser>;
+  user?: Partial<User>;
 }
 
 export interface ApiResponse<T> {
@@ -86,7 +86,7 @@ export interface OrderItem {
   image: string;
 }
 
-export interface IOrder {
+export interface Order {
   _id?: string;
   userId?: string;
   customerName: string;

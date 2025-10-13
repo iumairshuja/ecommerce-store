@@ -1,12 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-
-export interface IOrderItem {
-  productId: string;
-  name: string;
-  price: number;
-  quantity: number;
-  image: string;
-}
+import { OrderItem } from '@/types';
 
 export interface IOrder extends Document {
   userId?: string;
@@ -14,14 +7,14 @@ export interface IOrder extends Document {
   email: string;
   address: string;
   paymentMethod: string;
-  items: IOrderItem[];
+  items: OrderItem[];
   totalAmount: number;
   status: 'pending' | 'processing' | 'completed' | 'cancelled';
   createdAt: Date;
   updatedAt: Date;
 }
 
-const OrderItemSchema = new Schema<IOrderItem>({
+const OrderItemSchema = new Schema<OrderItem>({
   productId: {
     type: String,
     required: true,
@@ -77,7 +70,7 @@ const OrderSchema = new Schema<IOrder>(
       type: [OrderItemSchema],
       required: true,
       validate: {
-        validator: (items: IOrderItem[]) => items.length > 0,
+        validator: (items: OrderItem[]) => items.length > 0,
         message: 'Order must contain at least one item',
       },
     },

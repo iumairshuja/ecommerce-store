@@ -3,12 +3,12 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
-import { IOrder } from '@/types';
+import { Order } from '@/types';
 
 const OrderReceipt = () => {
   const params = useParams();
   const orderId = params.id as string;
-  const [order, setOrder] = useState<IOrder | null>(null);
+  const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 

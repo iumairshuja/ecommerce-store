@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { CartState, CartItem, IProduct } from '@/types';
+import { CartState, CartItem, Product } from '@/types';
 
 const initialState: CartState = {
   items: [],
@@ -17,7 +17,7 @@ const cartSlice = createSlice({
   name: 'cart',
   initialState,
   reducers: {
-    addToCart: (state, action: PayloadAction<IProduct>) => {
+    addToCart: (state, action: PayloadAction<Product>) => {
       const product = action.payload;
       const existingItem = state.items.find((item) => item._id === product._id);
       let mutated = false;

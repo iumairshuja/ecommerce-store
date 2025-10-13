@@ -1,31 +1,31 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { IProduct, ICategory, ProductFilters, ApiResponse } from "@/types";
+import { Product, Category, ProductFilters, ApiResponse } from "@/types";
 
 interface UseProductsReturn {
-  products: IProduct[];
+  products: Product[];
   loading: boolean;
   error: string | null;
   refetch: () => Promise<void>;
 }
 
 interface UseCategoriesReturn {
-  categories: ICategory[];
+  categories: Category[];
   loading: boolean;
   error: string | null;
   refetch: () => Promise<void>;
 }
 
 interface UseProductReturn {
-  product: IProduct | null;
+  product: Product | null;
   loading: boolean;
   error: string | null;
   refetch: () => Promise<void>;
 }
 
 export function useProducts(filters?: ProductFilters): UseProductsReturn {
-  const [products, setProducts] = useState<IProduct[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -53,7 +53,7 @@ export function useProducts(filters?: ProductFilters): UseProductsReturn {
       const url = `/api/products${queryString ? `?${queryString}` : ""}`;
 
       const response = await fetch(url);
-      const data: ApiResponse<IProduct[]> = await response.json();
+      const data: ApiResponse<Product[]> = await response.json();
 
       if (!response.ok) {
         throw new Error(data.error || "Failed to fetch products");
@@ -77,7 +77,7 @@ export function useProducts(filters?: ProductFilters): UseProductsReturn {
 }
 
 export function useProduct(id: string): UseProductReturn {
-  const [product, setProduct] = useState<IProduct | null>(null);
+  const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -93,7 +93,7 @@ export function useProduct(id: string): UseProductReturn {
 
     try {
       const response = await fetch(`/api/products/${id}`);
-      const data: ApiResponse<IProduct> = await response.json();
+      const data: ApiResponse<Product> = await response.json();
 
       if (!response.ok) {
         throw new Error(data.error || "Failed to fetch product");
@@ -117,7 +117,7 @@ export function useProduct(id: string): UseProductReturn {
 }
 
 export function useCategories(): UseCategoriesReturn {
-  const [categories, setCategories] = useState<ICategory[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -127,7 +127,7 @@ export function useCategories(): UseCategoriesReturn {
 
     try {
       const response = await fetch("/api/categories");
-      const data: ApiResponse<ICategory[]> = await response.json();
+      const data: ApiResponse<Category[]> = await response.json();
 
       if (!response.ok) {
         throw new Error(data.error || "Failed to fetch categories");

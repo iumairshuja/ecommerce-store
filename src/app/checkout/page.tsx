@@ -105,10 +105,10 @@ const Checkout = () => {
             if (!response.ok || !result.success) {
                 throw new Error(result.error || 'Failed to place order');
             }
+            router.push(`/orders/${result.data.orderId}/receipt`);
 
             dispatch(clearCart());
-            
-            router.push(`/orders/${result.data.orderId}/receipt`);
+
         } catch (error) {
             setSubmitError(error instanceof Error ? error.message : 'Something went wrong');
         } finally {
@@ -119,7 +119,7 @@ const Checkout = () => {
     return (
         <div className="max-w-4xl mx-auto px-4 py-12">
             <h1 className="text-3xl font-bold text-gray-900 mb-8">Checkout</h1>
-            
+
             {items.length === 0 ? (
                 <div className="bg-white border border-gray-200 p-8 text-center">
                     <p className="text-gray-600 mb-4">Your cart is empty</p>
@@ -134,7 +134,7 @@ const Checkout = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="bg-white border border-gray-200 p-6">
                         <h2 className="text-xl font-semibold text-gray-900 mb-4">Shipping Information</h2>
-                        
+
                         <form onSubmit={handleSubmit} className="space-y-4">
                             <div>
                                 <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-1">
@@ -152,7 +152,7 @@ const Checkout = () => {
                                     <p className="text-red-600 text-sm mt-1">{errors.fullName}</p>
                                 )}
                             </div>
-                            
+
                             <div>
                                 <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
                                     Email
@@ -169,7 +169,7 @@ const Checkout = () => {
                                     <p className="text-red-600 text-sm mt-1">{errors.email}</p>
                                 )}
                             </div>
-                            
+
                             <div>
                                 <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-1">
                                     Address
@@ -186,7 +186,7 @@ const Checkout = () => {
                                     <p className="text-red-600 text-sm mt-1">{errors.address}</p>
                                 )}
                             </div>
-                            
+
                             <div>
                                 <label htmlFor="paymentMethod" className="block text-sm font-medium text-gray-700 mb-1">
                                     Payment Method
@@ -223,10 +223,10 @@ const Checkout = () => {
                             </button>
                         </form>
                     </div>
-                    
+
                     <div className="bg-white border border-gray-200 p-6">
                         <h2 className="text-xl font-semibold text-gray-900 mb-4">Order Summary</h2>
-                        
+
                         <div className="space-y-4 mb-6">
                             {items.map((item) => (
                                 <div key={item._id} className="flex gap-4">
@@ -248,7 +248,7 @@ const Checkout = () => {
                                 </div>
                             ))}
                         </div>
-                        
+
                         <div className="border-t border-gray-200 pt-4 mb-6">
                             <div className="flex justify-between text-lg font-semibold">
                                 <span>Total</span>
