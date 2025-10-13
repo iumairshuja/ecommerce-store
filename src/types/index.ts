@@ -78,6 +78,35 @@ export interface CartState {
   totalPrice: number;
 }
 
+export interface OrderItem {
+  productId: string;
+  name: string;
+  price: number;
+  quantity: number;
+  image: string;
+}
+
+export interface IOrder {
+  _id?: string;
+  userId?: string;
+  customerName: string;
+  email: string;
+  address: string;
+  paymentMethod: string;
+  items: OrderItem[];
+  totalAmount: number;
+  status?: 'pending' | 'processing' | 'completed' | 'cancelled';
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export interface CheckoutFormData {
+  fullName: string;
+  email: string;
+  address: string;
+  paymentMethod: string;
+}
+
 declare module "next-auth" {
   interface Session extends DefaultSession {
     user: {

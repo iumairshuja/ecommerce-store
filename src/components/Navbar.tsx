@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useSession, signOut } from "next-auth/react";
+import { signOut } from "next-auth/react";
 import { useState, useEffect } from "react";
 import { useCategories } from "@/hooks/useProducts";
 import { useAppSelector } from "@/lib/hooks";
 
 export default function Navbar() {
-  const { data: session, status } = useSession();
   const { categories } = useCategories();
   const [showCategories, setShowCategories] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const totalQuantity = useAppSelector((state) => state.cart.totalQuantity);
+  const user = useAppSelector((state) => state.auth.user);
 
   useEffect(() => {
     setIsMounted(true);
@@ -65,6 +65,15 @@ export default function Navbar() {
           </div>
           
           <div className="flex items-center space-x-4">
+            {isMounted && user && (
+              <Link 
+                href="/orders" 
+                className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+              >
+                My Orders
+              </Link>
+            )}
+            
             <Link 
               href="/cart" 
               className="relative text-gray-700 hover:text-blue-600 font-medium transition-colors"
@@ -77,12 +86,12 @@ export default function Navbar() {
               )}
             </Link>
             
-            {status === "loading" ? (
+            {!isMounted ? (
               <div className="w-20 h-9 bg-gray-200 rounded animate-pulse" />
-            ) : session ? (
+            ) : user ? (
               <div className="flex items-center space-x-4">
                 <span className="text-sm text-gray-700 hidden sm:inline">
-                  Hello, <span className="font-semibold">{session.user.name}</span>
+                  Hello, <span className="font-semibold">{user.name}</span>
                 </span>
                 <button
                   onClick={handleSignOut}

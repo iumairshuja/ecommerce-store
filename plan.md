@@ -188,7 +188,6 @@ Here is a proposed 5-phase plan to develop the Next.js E-Commerce website based 
 1.  **Printable Order Summary Implementation:**
     *   Design the CSS for the printable view (using `@media print`).
     *   On clicking **“Checkout”** (after API call succeeds):
-        *   Trigger **`window.print()`** to open the print dialog with the formatted summary.
         *   Ensure the summary includes customer details, item list, and a "Thank you" message.
 2.  **Category Filtering (Final):**
     *   Finalize dynamic product filtering using the category query parameter, fetching from the API.

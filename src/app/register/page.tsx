@@ -179,7 +179,7 @@ export default function RegisterPage() {
                 <p className="mt-1 text-sm text-red-600">{errors.password}</p>
               )}
               <p className="mt-1 text-xs text-gray-500">
-                Must be 8+ characters with uppercase, lowercase, and numbers
+                Must be 8+ characters with uppercase and lowercase letters
               </p>
             </div>
           </div>
