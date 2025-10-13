@@ -1,0 +1,6 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="#14B8A6"/>
+  <text x="400" y="400" font-family="Arial, sans-serif" font-size="48" fill="white" text-anchor="middle" dominant-baseline="middle">Clothing</text>
+  <rect x="340" y="240" width="120" height="160" fill="white" opacity="0.3" rx="8"/>
+  <line x1="360" y1="280" x2="440" y2="280" stroke="white" stroke-width="4" opacity="0.5"/>
+</svg>

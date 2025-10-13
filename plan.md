@@ -13,7 +13,7 @@ The checkout page contains a form; clicking **“Checkout”** will trigger a **
 |-------|-------------|
 | **Frontend Framework** | Next.js 14 (App Router) |
 | **UI Styling** | Tailwind CSS |
-| **State Management** | Context API or Zustand |
+| **State Management** | Redux with App router |
 | **Auth** | NextAuth.js (JWT or Credentials Provider) |
 | **Database** | MongoDB (via Mongoose) or PostgreSQL (via Prisma) |
 | **API** | Next.js API Routes |
@@ -154,7 +154,7 @@ Here is a proposed 5-phase plan to develop the Next.js E-Commerce website based 
 **Goal:** Implement robust state management for the cart functionality.
 
 1.  **State Management Setup:**
-    *   Choose and set up **Context API** or **Zustand**.
+    *   Choose and set up **Redux**.
     *   Create the central Cart Store/Context.
 2.  **Cart Operations:**
     *   Implement functions for **Add to Cart**, **Remove Item**, and **Update Quantity**.

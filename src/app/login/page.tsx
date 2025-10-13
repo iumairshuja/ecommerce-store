@@ -6,8 +6,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "@/hooks/useForm";
 import { LoginCredentials } from "@/types";
+import { EMAIL_REGEX } from "@/consts/constants";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginPage() {
   const router = useRouter();

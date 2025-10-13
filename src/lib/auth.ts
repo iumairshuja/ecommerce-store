@@ -3,7 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcrypt";
 import connectDB from "@/lib/mongodb";
 import User from "@/models/User";
-import { IUser } from "@/types";
+import { MAX_AGE } from "@/consts/constants";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -20,7 +20,7 @@ export const authOptions: NextAuthOptions = {
 
         await connectDB();
 
-        const user = await User.findOne({ email: credentials.email }).lean<IUser>();
+        const user = await User.findOne({ email: credentials.email });
 
         if (!user) {
           throw new Error("No user found with this email");
@@ -45,10 +45,10 @@ export const authOptions: NextAuthOptions = {
   ],
   session: {
     strategy: "jwt",
-    maxAge: 14 * 24 * 60 * 60,
+    maxAge: MAX_AGE,
   },
   jwt: {
-    maxAge: 14 * 24 * 60 * 60,
+    maxAge: MAX_AGE,
   },
   pages: {
     signIn: "/login",

@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "@/hooks/useForm";
 import { RegisterCredentials, AuthResponse } from "@/types";
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import {EMAIL_REGEX} from "@/consts/constants";
 
 export default function RegisterPage() {
   const router = useRouter();

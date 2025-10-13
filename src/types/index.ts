@@ -61,6 +61,23 @@ export interface ProductFilters {
   search?: string;
 }
 
+export interface CartItem {
+  _id: string;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  image: string;
+  quantity: number;
+  stock: number;
+}
+
+export interface CartState {
+  items: CartItem[];
+  totalQuantity: number;
+  totalPrice: number;
+}
+
 declare module "next-auth" {
   interface Session extends DefaultSession {
     user: {

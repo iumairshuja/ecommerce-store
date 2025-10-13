@@ -3,9 +3,7 @@ import bcrypt from "bcrypt";
 import connectDB from "@/lib/mongodb";
 import User from "@/models/User";
 import { RegisterCredentials, AuthResponse } from "@/types";
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PASSWORD_MIN_LENGTH = 8;
+import { EMAIL_REGEX, PASSWORD_MIN_LENGTH } from "@/consts/constants";
 
 interface ValidationError {
   field: string;

@@ -1,0 +1,7 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="#8B5CF6"/>
+  <text x="400" y="400" font-family="Arial, sans-serif" font-size="48" fill="white" text-anchor="middle" dominant-baseline="middle">Sports</text>
+  <circle cx="400" cy="300" r="50" fill="white" opacity="0.3"/>
+  <path d="M 400 250 Q 430 270 420 300" stroke="white" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M 400 250 Q 370 270 380 300" stroke="white" stroke-width="3" fill="none" opacity="0.5"/>
+</svg>

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Metadata } from "next";
 import connectDB from "@/lib/mongodb";
 import Product from "@/models/Product";
 import { IProduct } from "@/types";
+import AddToCartButton from "@/components/AddToCartButton";
 
 interface PageProps {
   params: Promise<{
@@ -32,6 +34,23 @@ async function getProduct(id: string): Promise<IProduct | null> {
     console.error("Error fetching product:", error);
     return null;
   }
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const product = await getProduct(id);
+
+  if (!product) {
+    return {
+      title: "Product Not Found | E-Commerce Store",
+      description: "The product you are looking for does not exist.",
+    };
+  }
+
+  return {
+    title: `${product.name} | E-Commerce Store`,
+    description: product.description,
+  };
 }
 
 export async function generateStaticParams() {
@@ -127,16 +146,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             </div>
             
             <div className="border-t pt-6">
-              <button
-                disabled={product.stock === 0}
-                className={`w-full py-4 px-8 rounded-lg font-semibold text-white transition-colors ${
-                  product.stock > 0
-                    ? 'bg-blue-600 hover:bg-blue-700'
-                    : 'bg-gray-400 cursor-not-allowed'
-                }`}
-              >
-                {product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}
-              </button>
+              <AddToCartButton product={product} fullWidth />
             </div>
             
             <div className="mt-6 grid grid-cols-2 gap-4 text-sm">

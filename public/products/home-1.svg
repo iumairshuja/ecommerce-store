@@ -1,0 +1,7 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="#EF4444"/>
+  <text x="400" y="400" font-family="Arial, sans-serif" font-size="48" fill="white" text-anchor="middle" dominant-baseline="middle">Home &amp; Garden</text>
+  <circle cx="400" cy="300" r="60" fill="white" opacity="0.3"/>
+  <path d="M 400 220 L 450 270 L 350 270 Z" fill="white" opacity="0.5"/>
+  <rect x="380" y="270" width="40" height="50" fill="white" opacity="0.4"/>
+</svg>

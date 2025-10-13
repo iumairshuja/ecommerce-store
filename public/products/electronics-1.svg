@@ -1,0 +1,7 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="#3B82F6"/>
+  <text x="400" y="400" font-family="Arial, sans-serif" font-size="48" fill="white" text-anchor="middle" dominant-baseline="middle">Electronics</text>
+  <path d="M 300 250 L 500 250 L 500 350 L 300 350 Z" fill="white" opacity="0.3"/>
+  <circle cx="320" cy="270" r="8" fill="white" opacity="0.5"/>
+  <rect x="340" y="265" width="140" height="10" fill="white" opacity="0.5" rx="2"/>
+</svg>

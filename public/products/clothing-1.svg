@@ -1,0 +1,7 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="#10B981"/>
+  <text x="400" y="400" font-family="Arial, sans-serif" font-size="48" fill="white" text-anchor="middle" dominant-baseline="middle">Clothing</text>
+  <path d="M 350 250 Q 400 200 450 250 L 450 380 L 350 380 Z" fill="white" opacity="0.3"/>
+  <circle cx="370" cy="260" r="8" fill="white" opacity="0.5"/>
+  <circle cx="430" cy="260" r="8" fill="white" opacity="0.5"/>
+</svg>

@@ -2,13 +2,20 @@
 
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useCategories } from "@/hooks/useProducts";
+import { useAppSelector } from "@/lib/hooks";
 
 export default function Navbar() {
   const { data: session, status } = useSession();
   const { categories } = useCategories();
   const [showCategories, setShowCategories] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const totalQuantity = useAppSelector((state) => state.cart.totalQuantity);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleSignOut = async () => {
     await signOut({ callbackUrl: "/login" });
@@ -60,9 +67,14 @@ export default function Navbar() {
           <div className="flex items-center space-x-4">
             <Link 
               href="/cart" 
-              className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+              className="relative text-gray-700 hover:text-blue-600 font-medium transition-colors"
             >
               Cart
+              {isMounted && totalQuantity > 0 && (
+                <span className="absolute -top-2 -right-2 bg-blue-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  {totalQuantity}
+                </span>
+              )}
             </Link>
             
             {status === "loading" ? (
