@@ -12,6 +12,7 @@
   "dependencies": {
     "@reduxjs/toolkit": "^2.9.0",
     "@types/bcrypt": "^6.0.0",
+    "@vercel/speed-insights": "^1.2.0",
     "bcrypt": "^6.0.0",
     "mongoose": "^8.19.1",
     "next": "15.5.4",
