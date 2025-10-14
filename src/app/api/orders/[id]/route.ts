@@ -14,6 +14,13 @@ export async function GET(
     const session = await getServerSession(authOptions);
     const { id: orderId } = await params;
 
+    if(!session){
+      return NextResponse.json(
+        { success: false, error: 'Authentication required' },
+        { status: 401 }
+      );
+    }
+
     if (!orderId) {
       return NextResponse.json(
         { success: false, error: 'Order ID is required' },
@@ -23,17 +30,17 @@ export async function GET(
 
     const order = await Order.findById(orderId);
 
-    if (!order) {
-      return NextResponse.json(
-        { success: false, error: 'Order not found' },
-        { status: 404 }
-      );
-    }
-
     if (session?.user?.id && order.userId !== session.user.id) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized' },
         { status: 403 }
+      );
+    }
+
+    if (!order) {
+      return NextResponse.json(
+        { success: false, error: 'Order not found' },
+        { status: 404 }
       );
     }
 
